@@ -1,0 +1,22 @@
+[project]
+name = "steganogan-coco-val2017"
+version = "0.1.0"
+description = "PyTorch SteganoGAN-style project for hiding and extracting text on COCO val2017."
+readme = "README.md"
+requires-python = ">=3.10,<3.13"
+dependencies = [
+    "numpy>=1.26",
+    "Pillow>=10.0",
+    "PyYAML>=6.0",
+    "torch>=2.3",
+    "torchvision>=0.18",
+    "tqdm>=4.66",
+]
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["steganogan*"]
+

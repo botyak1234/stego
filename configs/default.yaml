@@ -1,0 +1,42 @@
+experiment:
+  name: steganogan_coco_val2017
+  output_dir: ./runs/steganogan_coco_val2017
+
+dataset:
+  images_dir: ./data/coco/val2017
+  captions_path: ./data/coco/annotations/captions_val2017.json
+  image_size: 128
+  train_split: 0.9
+  message_source: captions
+  max_message_bytes: 32
+  length_prefix_bits: 16
+  random_text_min_chars: 12
+  random_text_max_chars: 48
+  num_workers: 2
+  pin_memory: true
+
+model:
+  hidden_channels: 64
+  encoder_blocks: 4
+  decoder_blocks: 4
+  discriminator_channels: 64
+  residual_factor: 0.1
+
+training:
+  seed: 42
+  device: auto
+  batch_size: 8
+  epochs: 20
+  learning_rate: 0.0001
+  betas: [0.5, 0.999]
+  lambda_adv: 0.01
+  lambda_recon: 6.0
+  lambda_message: 1.0
+  label_smoothing: 0.0
+  checkpoint_interval: 1
+  sample_interval: 100
+
+evaluation:
+  batch_size: 8
+  num_examples: 8
+
